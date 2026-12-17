@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Platform Adventure</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Super Platform Adventure home">🍄 <span>SUPER PLATFORM ADVENTURE</span></a>
+      <div class="hud" aria-live="polite">
+        <div class="hud-item"><span>⭐ SCORE</span><strong id="score">000000</strong></div>
+        <div class="hud-item"><span>🪙 COINS</span><strong id="coins">00</strong></div>
+        <div class="hud-item"><span>❤️ LIVES</span><strong id="lives">3</strong></div>
+      </div>
+      <div class="top-actions">
+        <button id="soundBtn" class="icon-btn" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+        <button id="pauseBtn" class="icon-btn" title="Pause game" aria-label="Pause game">Ⅱ</button>
+      </div>
+    </header>
+
+    <section class="game-frame">
+      <canvas id="game" width="960" height="540" aria-label="Platform game. Use arrow keys to move and space to jump."></canvas>
+
+      <div id="startScreen" class="overlay">
+        <div class="panel">
+          <div class="logo-art">🍄</div>
+          <p class="eyebrow">A LITTLE PIXEL-SIZED ADVENTURE</p>
+          <h1>SUPER<br><span>PLATFORM</span><br>ADVENTURE</h1>
+          <p class="intro">Run, jump, collect coins and reach the flag!</p>
+          <button id="playBtn" class="primary-btn">▶ PLAY GAME</button>
+          <p class="help">← → Move <b>•</b> SPACE Jump <b>•</b> P Pause</p>
+        </div>
+      </div>
+
+      <div id="pauseScreen" class="overlay hidden">
+        <div class="panel compact">
+          <div class="big-emoji">⏸️</div><h2>GAME PAUSED</h2>
+          <p>Take a breather, hero.</p>
+          <button id="resumeBtn" class="primary-btn">▶ RESUME</button>
+        </div>
+      </div>
+
+      <div id="endScreen" class="overlay hidden">
+        <div class="panel compact">
+          <div id="endEmoji" class="big-emoji">🏁</div>
+          <p id="endEyebrow" class="eyebrow">ADVENTURE COMPLETE</p>
+          <h2 id="endTitle">YOU WIN!</h2>
+          <p id="endMessage">Amazing work, hero!</p>
+          <div class="final-score">FINAL SCORE <strong id="finalScore">0</strong></div>
+          <button id="restartBtn" class="primary-btn">↻ PLAY AGAIN</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="controls-row">
+      <div><span class="key">←</span><span class="key">→</span> Move <span class="key space-key">SPACE</span> Jump</div>
+      <div class="mobile-controls">
+        <button id="leftBtn" aria-label="Move left">◀</button>
+        <button id="jumpBtn" aria-label="Jump">⬆</button>
+        <button id="rightBtn" aria-label="Move right">▶</button>
+      </div>
+      <p>Collect every coin you can. Watch out for the Goombas!</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
